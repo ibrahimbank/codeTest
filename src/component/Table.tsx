@@ -1,45 +1,53 @@
 import React from "react"
+import { TableData } from "../types/generalTypes"
 
-const Table = () => {
+interface Props {
+    data: TableData[]
+}
+
+const Table = ({ data }: Props) => {
     return <table>
         <thead>
             <th>
-id
+                id
             </th>
             <th>
                 Amount
-                </th>
-                <th>
+            </th>
+            <th>
                 Type
-                </th>
-                <th>
+            </th>
+            <th>
                 Status
-                </th>
-                <th>
+            </th>
+            <th>
                 Date
-                </th>
+            </th>
         </thead>
         <tbody>
-            <tr>
-                <td>
-1
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    test
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    test
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    test
-                </td>
-            </tr>
+            {
+                data.map((da) => {
+                    return <tr>
+                        <td align="center">
+                            {da?.id}
+                        </td>
+                        <td align="center">
+                        ₦{da?.amount.toLocaleString()}
+                        </td>
+                        <td align="center" style={{textTransform: "capitalize"}}>
+                            {da?.type}
+                        </td>
+                        <td align="center" style={{textTransform: "capitalize"}}>
+                            {da?.status}
+                        </td>
+                        <td align="center">
+                            {da?.date}
+                        </td>
+
+                    </tr>
+                })
+            }
+
         </tbody>
     </table>
 }

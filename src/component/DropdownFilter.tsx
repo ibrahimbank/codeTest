@@ -1,7 +1,7 @@
 import React from "react"
 
 interface Props {
-    handleChange: () => void;
+    handleChange: (e) => void;
     selected: string;
 }
 
@@ -10,6 +10,11 @@ const DropdownFilter = ({selected, handleChange}: Props) =>{
         <select
         value={selected}
         onChange={handleChange}
+        style={{
+            width: "200px",
+            height: "50px",
+            padding: "0px 1rem"
+        }}
         >
             <option>
             All

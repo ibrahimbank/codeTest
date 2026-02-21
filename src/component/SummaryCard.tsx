@@ -6,9 +6,18 @@ interface Props {
 }
 
 const SummaryCard = ({title, value}: Props) =>{
-    return <div>
+    return <div style={{
+        border: "1px solid gray",
+        borderRadius: "4px",
+        padding: "2rem", 
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        flexDirection: "column",
+        width: "100%"
+    }}>
     <h4>{title}</h4>
-    <h2>{value}</h2>
+    <h2>₦{value.toLocaleString()}</h2>
     </div>
 }
 
